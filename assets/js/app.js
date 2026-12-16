@@ -45,7 +45,7 @@ $('#wakeBtn').addEventListener('click', async () => {
       else if (p.phase === 'awake') { setState('awake'); ph.textContent = 'Awake'; nums.textContent = `loaded in ${(p.ms / 1000).toFixed(1)} s${mind.fromCache ? ' · from cache' : ''}`; }
       else if (p.phase === 'failed') { setState('failed'); ph.textContent = 'Failed'; nums.textContent = '—'; }
     });
-    btn.textContent = 'Awake'; $('#forgetBtn').hidden = false;
+    btn.textContent = 'Awake'; $('#forgetBtn').hidden = false; $('#speedBtn').hidden = false;
     $('#mNote').textContent = 'She runs on this device now. Pick a coin and let her decide, or ask her something.';
     refreshDecideBtn(); toast('She is awake');
     say('sys', 'She is awake. Ask her anything.');
@@ -54,6 +54,23 @@ $('#wakeBtn').addEventListener('click', async () => {
     $('#mNote').textContent = /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'Hugging Face could not be reached from this browser. Check the connection and try again.' : e.message;
     toast(e.message.slice(0, 120));
   }
+});
+
+// ---------------------------------------------------------------- how fast she is on this device: a fixed prompt, timed
+$('#speedBtn').addEventListener('click', async () => {
+  if (mind.state !== 'awake' || mind.busy) return; const b = $('#speedBtn'); b.disabled = true; b.textContent = 'Measuring…'; $('#speed').hidden = false;
+  try {
+    mind.busy = true; refreshDecideBtn(); const t0 = performance.now();
+    const r = await mind.wl.createChatCompletion({ messages: [{ role: 'user', content: 'Count from one to thirty in words, separated by commas.' }], temperature: 0, seed: 1, max_tokens: 96 });
+    const ms = performance.now() - t0, u = r.usage || {}, tm = r.timings || {};
+    const read = tm.prompt_per_second || (u.prompt_tokens && tm.prompt_ms ? u.prompt_tokens / tm.prompt_ms * 1000 : null);
+    const write = tm.predicted_per_second || (u.completion_tokens ? u.completion_tokens / (ms / 1000) : null);
+    A.countTo($('#spRead'), read, x => Math.round(x).toLocaleString('en-US')); A.countTo($('#spWrite'), write, x => x.toFixed(1));
+    let th = 1; try { th = mind.wl.getNumThreads(); } catch (e) { }
+    $('#spThr').textContent = th; $('#spThrN').textContent = th > 1 ? 'WebAssembly threads' : 'single thread';
+    $('#spNote').textContent = `${u.completion_tokens || '—'} tokens written, ${u.prompt_tokens || '—'} read, ${(ms / 1000).toFixed(1)} s in total on this device`;
+  } catch (e) { toast(e.message); }
+  mind.busy = false; refreshDecideBtn(); b.disabled = false; b.textContent = 'Measure again';
 });
 
 // ---------------------------------------------------------------- console tabs
@@ -261,7 +278,7 @@ function keep(rec) { const all = load(RKEY, []); const i = all.findIndex(x => x.
 function paintMine() {
   const all = load(RKEY, []), ul = $('#mineList'); $('#mineN').textContent = all.length;
   if (!all.length) { ul.innerHTML = '<li class="empty">None yet. Let her decide on a coin and keep the receipt.</li>'; return; }
-  ul.innerHTML = all.map((r, i) => `<li><b class="${r.receipt.final === 'BUY' ? 'buy' : 'skip'}">${r.receipt.final}</b><span>${esc(r.receipt.input.symbol || short(r.receipt.input.mint))} · ${esc(new Date(r.receipt.input.at).toLocaleString())}${r.sig ? ' · sealed' : ''}</span><span class="acts">${r.sig ? `<a class="lnk" href="${A.solscan(r.sig)}" target="_blank" rel="noopener">Solscan</a>` : ''}<button class="lnk" type="button" data-rp="${i}">Replay</button><button class="lnk" type="button" data-ln="${i}">Link</button><button class="lnk" type="button" data-dl="${i}">JSON</button></span></li>`).join('');
+  ul.innerHTML = all.map((r, i) => `<li><b class="${r.receipt.final === 'BUY' ? 'buy' : r.receipt.final === 'SELL' ? 'sell' : 'skip'}">${r.receipt.final}</b><span>${esc(r.receipt.input.symbol || short(r.receipt.input.mint))} · ${esc(new Date(r.receipt.input.at).toLocaleString())}${r.sig ? ' · sealed' : ''}</span><span class="acts">${r.sig ? `<a class="lnk" href="${A.solscan(r.sig)}" target="_blank" rel="noopener">Solscan</a>` : ''}<button class="lnk" type="button" data-rp="${i}">Replay</button><button class="lnk" type="button" data-ln="${i}">Link</button><button class="lnk" type="button" data-dl="${i}">JSON</button></span></li>`).join('');
 }
 $('#mineList').addEventListener('click', async e => {
   const all = load(RKEY, []), b = e.target.closest('button'); if (!b) return;
@@ -323,17 +340,60 @@ $('#tradeBtn').addEventListener('click', async () => {
   } catch (e) { hint.textContent = /reject|cancel|denied/i.test(e.message) ? 'You declined in your wallet. Nothing was sent.' : e.message; }
   btn.disabled = false;
 });
-async function buildSwap(q, memo) {
+async function buildSwap(q, memo) { // q: any Jupiter quote; memo: anima:1:<receipt hash>
   const W = window.solanaWeb3, si = await A.swapInstructions(q, WAL.acct.address);
   const toIx = ix => new W.TransactionInstruction({ programId: new W.PublicKey(ix.programId), keys: ix.accounts.map(k => ({ pubkey: new W.PublicKey(k.pubkey), isSigner: k.isSigner, isWritable: k.isWritable })), data: A.b64ToBytes(ix.data) });
   const me = new W.PublicKey(WAL.acct.address);
   const ixs = [...(si.computeBudgetInstructions || []), ...(si.setupInstructions || []), si.swapInstruction, ...(si.cleanupInstruction ? [si.cleanupInstruction] : []), ...(si.otherInstructions || [])].map(toIx);
   ixs.push(new W.TransactionInstruction({ programId: new W.PublicKey(A.MEMO), keys: [{ pubkey: me, isSigner: true, isWritable: false }], data: new TextEncoder().encode(memo) }));
+  if (C.tag) ixs.push(W.SystemProgram.transfer({ fromPubkey: me, toPubkey: new W.PublicKey(C.tag), lamports: 0 }));
   const alts = await Promise.all((si.addressLookupTableAddresses || []).map(async a => { const r = await rpc('getAccountInfo', [a, { encoding: 'base64' }]); return new W.AddressLookupTableAccount({ key: new W.PublicKey(a), state: W.AddressLookupTableAccount.deserialize(A.b64ToBytes(r.value.data[0])) }); }));
   const bh = await rpc('getLatestBlockhash', [{ commitment: 'confirmed' }]);
   const msg = new W.TransactionMessage({ payerKey: me, recentBlockhash: bh.value.blockhash, instructions: ixs }).compileToV0Message(alts);
   return new W.VersionedTransaction(msg).serialize();
 }
+
+// ---------------------------------------------------------------- positions: coins she bought for this wallet, read from the wallet, priced live
+const priceIn = brief => { const m = /PRICE: \$([\d.,]+)/.exec(brief || ''); return m ? +m[1].replace(/,/g, '') : null; };
+async function positions() {
+  const L = $('#posList');
+  if (!WAL.acct) { L.innerHTML = '<div class="empty">Connect a wallet to see her positions.</div>'; return; }
+  const bought = load(RKEY, []).filter(r => r.sig && r.receipt.final === 'BUY' && r.receipt.kind !== 'exit');
+  if (!bought.length) { L.innerHTML = '<div class="empty">She has not bought anything for this browser yet.</div>'; return; }
+  L.innerHTML = '<div class="empty">Reading your wallet on Solana…</div>';
+  try {
+    const owner = WAL.acct.address, mints = [...new Set(bought.map(r => r.receipt.input.mint))];
+    const res = await Promise.all([A.TOKEN, A.TOKEN22].map(p => rpc('getTokenAccountsByOwner', [owner, { programId: p }, { encoding: 'jsonParsed' }]).catch(() => ({ value: [] }))));
+    const bal = {}; res.forEach(r => (r.value || []).forEach(a => { const i = a.account.data.parsed.info; if (mints.includes(i.mint)) { const t = i.tokenAmount; bal[i.mint] = { raw: (BigInt((bal[i.mint] || {}).raw || 0) + BigInt(t.amount)).toString(), ui: ((bal[i.mint] || {}).ui || 0) + (+t.uiAmountString || 0), dec: t.decimals }; } }));
+    let px = {}; try { px = await A.priceOf(mints); } catch (e) { }
+    L.innerHTML = mints.map(m => {
+      const rs = bought.filter(r => r.receipt.input.mint === m), first = rs[rs.length - 1], sym = first.receipt.input.symbol || short(m), b = bal[m], now = px[m] && px[m].usdPrice, entry = priceIn(first.receipt.input.brief);
+      const val = b && now ? b.ui * now : null, ch = now && entry ? (now / entry - 1) * 100 : null;
+      return `<div class="pos"><i class="ti">${esc(sym[0])}</i><div><b>${esc(sym)}</b><small>${b ? num(b.ui, 2) + ' in wallet' : 'none in wallet'} · ${rs.length} buy${rs.length > 1 ? 's' : ''} sealed</small></div><div class="pv"><b>${usd(val, 2)}</b><small class="${ch >= 0 ? 'up' : 'dn'}">${ch == null ? '—' : pct(ch, 1) + ' since her first buy'}</small></div>${b && BigInt(b.raw) > 0n ? `<button class="btn ghost" type="button" data-exit="${esc(m)}">Sell to SOL</button>` : '<span></span>'}</div>`;
+    }).join('');
+    L.dataset.bal = JSON.stringify(bal);
+  } catch (e) { L.innerHTML = `<div class="empty">${esc(e.message)}</div>`; }
+}
+$('#posRefresh').addEventListener('click', positions);
+addEventListener('anima:wallet', () => { if (!$('.pane[data-p="pos"]').hidden) positions(); });
+$$('.ctabs>button').forEach(b => b.addEventListener('click', () => { if (b.dataset.t === 'pos') positions(); }));
+$('#posList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-exit]'); if (!b) return; const m = b.dataset.exit, bal = JSON.parse($('#posList').dataset.bal || '{}')[m]; if (!bal) return;
+  b.disabled = true; const old = b.textContent; b.textContent = 'Quoting…';
+  try {
+    const R = rulesNow(), buys = load(RKEY, []).filter(r => r.sig && r.receipt.input.mint === m && r.receipt.final === 'BUY');
+    const seal = async q => { const rec = { v: 1, agent: 'ANIMA', kind: 'exit', soul: await soulHash(), input: { mint: m, symbol: (buys[0] && buys[0].receipt.input.symbol) || '', at: new Date().toISOString(), amountRaw: bal.raw }, of: buys.map(r => r.hash), final: 'SELL',
+      trade: { in: m, out: A.SOL_MINT, inRaw: q.inAmount, outLamports: q.outAmount, minOut: q.otherAmountThreshold, impactPct: +q.priceImpactPct * 100, slippageBps: q.slippageBps, route: A.routeLabel(q) } };
+      const hash = await sha256hex(canon(rec)); return { rec, hash, bytes: await buildSwap(q, 'anima:1:' + hash) }; };
+    let x = await seal(await A.quote(m, A.SOL_MINT, bal.raw, R.slippageBps));
+    if (x.bytes.length > 1232) x = await seal(await A.quote(m, A.SOL_MINT, bal.raw, R.slippageBps, 26));
+    if (x.bytes.length > 1232) throw new Error('This route is too large to carry the memo. Try again in a moment.');
+    b.textContent = 'Check your wallet…';
+    const sig = await A.signAndSend(x.bytes); b.textContent = 'Confirming…'; const ok = await A.confirmSig(sig);
+    keep({ hash: x.hash, receipt: x.rec, sig });
+    toast(ok ? 'Sold and sealed' : 'Sent, still confirming'); positions();
+  } catch (er) { toast(/reject|cancel|denied/i.test(er.message) ? 'You declined in your wallet' : er.message); b.disabled = false; b.textContent = old; }
+});
 
 // ---------------------------------------------------------------- replay
 const rstep = (k, cls, txt) => { const li = $(`#rpSteps li[data-k="${k}"]`); if (!li) return; li.className = cls || ''; li.querySelector('em').textContent = txt; };
@@ -363,6 +423,7 @@ async function replay() {
     try { const t = await A.memosOf(sig); const found = t && t.memos.some(x => x.includes('anima:1:' + h)); rstep('chain', found ? 'ok' : 'no', found ? `in slot ${t.slot.toLocaleString('en-US')}` : 'memo hash does not match'); }
     catch (e) { rstep('chain', 'no', e.message); }
   } else rstep('chain', '', 'no transaction: a SKIP or an unsealed receipt');
+  if (rec.kind === 'exit') { ['soul', 'run', 'cmp'].forEach(k => rstep(k, '', 'an exit by the owner: nothing for her to re-run')); return; }
   const sh = await soulHash(); const sameSoul = rec.soul === sh;
   rstep('soul', sameSoul ? 'ok' : 'no', sameSoul ? sh.slice(0, 12) + '…' : 'a different soul: ' + String(rec.soul).slice(0, 10) + '…');
   if (!sameSoul) return;
@@ -449,7 +510,31 @@ $('#rgrid').addEventListener('input', e => {
   if (ST.token) { ST.brief = makeBrief(ST.token, ST.chain, R); $('#bText').textContent = ST.brief; }
 });
 
-// ---------------------------------------------------------------- 07: what writing to Solana costs
+// ---------------------------------------------------------------- 07: her ledger
+let lgSeen = new Set(), lgT = null, lgOn = false;
+const ago = t => { const s = Math.max(1, Math.round(Date.now() / 1000 - t)); return s < 60 ? s + ' s ago' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; };
+async function ledger() {
+  if (!C.tag) return; $('#tagAddr').textContent = C.tag;
+  try {
+    const rows = await rpc('getSignaturesForAddress', [C.tag, { limit: 100, commitment: 'confirmed' }]);
+    const list = (rows || []).map(r => ({ sig: r.signature, slot: r.slot, t: r.blockTime, err: !!r.err, h: ((r.memo || '').match(/anima:1:([0-9a-f]{64})/) || [])[1] || null })).filter(r => r.h);
+    const ok = list.filter(r => !r.err), first = list[list.length - 1], last = list[0];
+    A.countTo($('#lgN'), ok.length, x => Math.round(x).toLocaleString('en-US') + (rows && rows.length === 100 ? '+' : ''));
+    $('#lgNote').textContent = list.length ? 'read from Solana just now' : 'none yet';
+    $('#lgLast').textContent = last && last.t ? ago(last.t) : '—'; $('#lgLastSlot').textContent = last ? 'slot ' + last.slot.toLocaleString('en-US') : '—';
+    $('#lgFirst').textContent = first && first.t ? new Date(first.t * 1000).toLocaleDateString() : '—'; $('#lgFirstSlot').textContent = first ? 'slot ' + first.slot.toLocaleString('en-US') : '—';
+    $('#lgErr').textContent = (list.length - ok.length).toLocaleString('en-US');
+    const ul = $('#lgList');
+    if (!list.length) { ul.innerHTML = '<li class="empty">No sealed trades yet. The first one appears here the moment it lands on Solana.</li>'; }
+    else ul.innerHTML = list.slice(0, 40).map((r, i) => `<li class="${lgSeen.size && !lgSeen.has(r.sig) ? 'new' : ''}" style="animation-delay:${RM ? 0 : Math.min(i, 12) * 45}ms"><time>${r.t ? ago(r.t) : '—'}</time><a class="lnk" href="${A.solscan(r.sig)}" target="_blank" rel="noopener">${short(r.sig)}</a><code class="${r.err ? 'bad' : ''}">${r.err ? 'failed · ' : ''}anima:1:${r.h}</code><button class="lnk" type="button" data-lg="${esc(r.sig)}">Replay</button></li>`).join('');
+    list.forEach(r => lgSeen.add(r.sig));
+  } catch (e) { $('#lgList').innerHTML = `<li class="empty">Solana could not be read right now (${esc(e.message)}).</li>`; }
+  clearTimeout(lgT); if (lgOn) lgT = setTimeout(ledger, 30000);
+}
+$('#lgList').addEventListener('click', e => { const b = e.target.closest('[data-lg]'); if (!b) return; $('#rpIn').value = b.dataset.lg; go('#receipts'); replay(); });
+new IntersectionObserver(es => { const on = es.some(x => x.isIntersecting); if (on && !lgOn) { lgOn = true; ledger(); } else if (!on) { lgOn = false; clearTimeout(lgT); } }, { rootMargin: '300px' }).observe($('#ledger'));
+
+// ---------------------------------------------------------------- 08: what writing to Solana costs
 let solUsd = null, cBytes = 0;
 const PRESET = { soul: () => new TextEncoder().encode(ST.soulCanon).length, receipt: () => ('anima:1:' + '0'.repeat(64)).length, weights: () => C.model.bytes };
 function calc() {
@@ -462,12 +547,23 @@ $$('.cin>button').forEach(b => b.addEventListener('click', () => { $$('.cin>butt
 $('#cBytes').addEventListener('input', e => { cBytes = +String(e.target.value).replace(/[^\d]/g, '') || 0; $$('.cin>button').forEach(x => x.classList.remove('on')); calc(); });
 cBytes = PRESET.soul(); $('#cBytes').value = cBytes.toLocaleString('en-US'); calc();
 
-// ---------------------------------------------------------------- 08: live Solana, only polled while someone is looking
+// ---------------------------------------------------------------- 09: live Solana, only polled while someone is looking
 let liveOn = false, liveT = null;
+let tapeT = null, lastS = null;
+async function tape() {
+  if (!liveOn || document.hidden) return;
+  try {
+    const t = performance.now(), sl = await rpc('getSlot', [{ commitment: 'confirmed' }]);
+    A.countTo($('#lSlot'), sl, x => Math.round(x).toLocaleString('en-US'), 1200);
+    if (lastS && sl > lastS.s) { const per = (t - lastS.t) / (sl - lastS.s); $('#slotMs').textContent = `${(sl - lastS.s)} slot${sl - lastS.s > 1 ? 's' : ''} in ${((t - lastS.t) / 1000).toFixed(1)} s · about ${Math.round(per)} ms each, measured from here`; }
+    if (!lastS || sl !== lastS.s) { const box = $('#tapeIn'), d = document.createElement('div'); d.className = 'sl'; d.innerHTML = `${sl.toLocaleString('en-US')}<small>${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</small>`; box.append(d); while (box.children.length > 9) box.firstChild.remove(); }
+    lastS = { s: sl, t };
+  } catch (e) { }
+  clearTimeout(tapeT); tapeT = setTimeout(tape, 2500);
+}
 async function livePoll() {
   if (!liveOn || document.hidden) return;
   const tasks = [
-    rpc('getSlot', [{ commitment: 'confirmed' }]).then(s => A.countTo($('#lSlot'), s, x => Math.round(x).toLocaleString('en-US'), 1200)).catch(() => { }),
     rpc('getRecentPerformanceSamples', [1]).then(r => { const s = r && r[0]; if (!s) return; A.countTo($('#lTps'), s.numTransactions / s.samplePeriodSecs, x => Math.round(x).toLocaleString('en-US')); spark(s.numTransactions / s.samplePeriodSecs, s.slot); $('#lTpsNv').textContent = s.numNonVoteTransactions != null ? Math.round(s.numNonVoteTransactions / s.samplePeriodSecs).toLocaleString('en-US') + ' / s are not votes' : 'last 60 s sample'; }).catch(() => { }),
     rpc('getEpochInfo', []).then(e => { $('#lEpoch').textContent = e.epoch.toLocaleString('en-US'); $('#lEpochP').textContent = (e.slotIndex / e.slotsInEpoch * 100).toFixed(1) + '% through'; }).catch(() => { }),
     solPrice(),
@@ -482,8 +578,8 @@ function spark(v, slot) {
   pl.setAttribute('points', TPS.map((x, i) => `${(i / (TPS.length - 1) * 200).toFixed(1)},${(32 - (x.v - mn) / rg * 28).toFixed(1)}`).join(' '));
 }
 async function solPrice() { try { const p = await A.priceOf([A.SOL_MINT]); const v = p && p[A.SOL_MINT] && p[A.SOL_MINT].usdPrice; if (v) { solUsd = v; A.countTo($('#lSol'), v, x => usd(x, 2)); $('#cSol').textContent = usd(v, 2); calc(); } } catch (e) { } }
-new IntersectionObserver(es => { const on = es.some(x => x.isIntersecting); if (on && !liveOn) { liveOn = true; livePoll(); } else if (!on) { liveOn = false; clearTimeout(liveT); } }, { rootMargin: '200px' }).observe($('#live'));
-document.addEventListener('visibilitychange', () => { if (!document.hidden && liveOn) livePoll(); });
+new IntersectionObserver(es => { const on = es.some(x => x.isIntersecting); if (on && !liveOn) { liveOn = true; livePoll(); tape(); } else if (!on) { liveOn = false; clearTimeout(liveT); clearTimeout(tapeT); } }, { rootMargin: '200px' }).observe($('#live'));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && liveOn) { livePoll(); tape(); } });
 solPrice();
 async function marquee() {
   try {
@@ -496,7 +592,7 @@ async function marquee() {
 }
 $('#mqIn').addEventListener('click', e => { const b = e.target.closest('.mq'); if (!b) return; go('#mindBox'); pickCoin(b.dataset.m); });
 
-// ---------------------------------------------------------------- 09: her own coin
+// ---------------------------------------------------------------- 10: her own coin
 async function tokenStats() {
   if (!C.ca || !isAddr(C.ca)) return;
   $('#tCa').textContent = C.ca;

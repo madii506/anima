@@ -1,25 +1,26 @@
-// ANIMA motion: the intro inscription, a living background of inscription lines, scroll-driven reveals and the pipeline rail.
+// ANIMA motion: a living background of inscription lines, scroll-driven reveals, the pipeline rail and her glass block.
 (() => {
   'use strict';
   const { $, $$, RM, clamp } = window.ANIMA;
   const root = document.documentElement;
   const markRects = () => [...document.querySelectorAll('#mk rect')];
 
-  // ---------------------------------------------------------------- intro: her mark, inscribed line by line
-  const intro = $('#intro');
-  const start = () => { root.classList.add('ready'); if (!RM) setTimeout(() => { const im = $('.hero-ph img'); if (im) im.classList.add('kb'); }, 2800); if (intro) { intro.classList.add('done'); setTimeout(() => intro.remove(), 1000); } };
-  let seen = false; try { seen = sessionStorage.getItem('anima:intro') === '1'; sessionStorage.setItem('anima:intro', '1'); } catch (e) { }
-  if (!intro || RM || seen || /#r=/.test(location.hash)) start();
-  else {
-    const svg = intro.querySelector('svg'), rs = markRects();
-    svg.innerHTML = '<g fill="currentColor">' + rs.map((r, i) => r.outerHTML.replace('<rect', `<rect style="animation-delay:${80 + i * 52}ms"`)).join('') + '</g>';
-    setTimeout(start, 80 + rs.length * 52 + 650);
-    intro.addEventListener('click', start, { once: true });
-  }
+  // ---------------------------------------------------------------- no intro: the page is ready the moment it loads
+  requestAnimationFrame(() => { root.classList.add('ready'); if (!RM) setTimeout(() => { const im = $('.hero-ph img'); if (im) im.classList.add('kb'); }, 2800); });
   // the closing mark draws itself the same way
   const endMk = $('.end-mk');
   if (endMk) { endMk.innerHTML = '<g fill="currentColor">' + markRects().map((r, i) => r.outerHTML.replace('<rect', `<rect style="transition-delay:${i * 60}ms"`)).join('') + '</g>';
     new IntersectionObserver((es, o) => { if (es.some(x => x.isIntersecting)) { $('#end').classList.add('vis'); o.disconnect(); } }, { threshold: .35 }).observe($('#end')); }
+
+  // ---------------------------------------------------------------- her glass block in 3D near the end of the page
+  const host3d = $('#end3d');
+  if (host3d) {
+    const io3 = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io3.disconnect();
+      try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return; } catch (e) { return; }
+      import('./block3d.js').then(m => { if (m.mountBlock(host3d, RM)) { host3d.classList.add('on'); const h = document.createElement('span'); h.className = 'hint'; h.textContent = 'drag to turn her block'; host3d.append(h); } }).catch(() => { });
+    }, { rootMargin: '700px' });
+    io3.observe(host3d);
+  }
 
   // ---------------------------------------------------------------- headings that inscribe themselves, reveals, counters
   // observe the heading's parent: a clipped element has no visible area, so it would never count as intersecting

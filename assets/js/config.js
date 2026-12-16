@@ -6,6 +6,8 @@ window.ANIMA_CONFIG = {
   x: '',
   // Optional: where Buy points. Empty = https://pump.fun/coin/<ca>
   buy: '',
+  // A public address that belongs to nobody. Every sealed trade sends it 0 SOL, so Solana lists them all under it.
+  tag: 'EQcmpQD8t9kYcmb1qxuH6yXkPo83WL8jfCs87ZPphUdL',
   // The signatures of the memo transactions that hold her soul, in order (see /inscribe). Empty = "not inscribed yet".
   soulTxs: [],
   // Her mind: an open model, pinned to one exact file. The site refuses to load anything with another fingerprint.
