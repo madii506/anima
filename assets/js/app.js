@@ -549,13 +549,15 @@ cBytes = PRESET.soul(); $('#cBytes').value = cBytes.toLocaleString('en-US'); cal
 
 // ---------------------------------------------------------------- 09: live Solana, only polled while someone is looking
 let liveOn = false, liveT = null;
-let tapeT = null, lastS = null;
+let tapeT = null, lastS = null; const TS = [];
 async function tape() {
   if (!liveOn || document.hidden) return;
   try {
     const t = performance.now(), sl = await rpc('getSlot', [{ commitment: 'confirmed' }]);
     A.countTo($('#lSlot'), sl, x => Math.round(x).toLocaleString('en-US'), 1200);
-    if (lastS && sl > lastS.s) { const per = (t - lastS.t) / (sl - lastS.s); $('#slotMs').textContent = `${(sl - lastS.s)} slot${sl - lastS.s > 1 ? 's' : ''} in ${((t - lastS.t) / 1000).toFixed(1)} s · about ${Math.round(per)} ms each, measured from here`; }
+    if (!TS.length || sl > TS[TS.length - 1].s) { TS.push({ s: sl, t }); if (TS.length > 13) TS.shift(); }
+    // averaged over the last half minute of polls, so one slow answer doesn't skew it
+    if (TS.length > 2) { const a = TS[0], z = TS[TS.length - 1], n = z.s - a.s, dt = z.t - a.t; if (n > 0) $('#slotMs').textContent = `${n.toLocaleString('en-US')} slots in ${(dt / 1000).toFixed(1)} s · about ${Math.round(dt / n)} ms each, measured from here`; }
     if (!lastS || sl !== lastS.s) { const box = $('#tapeIn'), d = document.createElement('div'); d.className = 'sl'; d.innerHTML = `${sl.toLocaleString('en-US')}<small>${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</small>`; box.append(d); while (box.children.length > 9) box.firstChild.remove(); }
     lastS = { s: sl, t };
   } catch (e) { }
