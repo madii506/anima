@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ANIMA</title>
+<meta name="description" content="Write ANIMA's soul into Solana memo transactions.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mk" viewBox="0 0 100 112"><g fill="currentColor"><rect x="47.86" y="2.80" width="4.29" height="1.40"/><rect x="44.77" y="9.75" width="10.46" height="1.49"/><rect x="41.68" y="16.70" width="16.64" height="1.61"/><rect x="38.59" y="23.64" width="22.81" height="1.73"/><rect x="35.51" y="30.57" width="28.99" height="1.86"/><rect x="32.42" y="37.50" width="35.16" height="1.99"/><rect x="29.33" y="44.43" width="41.34" height="2.13"/><rect x="26.24" y="51.35" width="47.51" height="2.26"/><rect x="23.15" y="58.28" width="23.85" height="2.40"/><rect x="53.00" y="58.28" width="23.85" height="2.40"/><rect x="18.44" y="64.96" width="63.12" height="8.96"/><rect x="13.88" y="78.99" width="23.00" height="2.83"/><rect x="63.12" y="78.99" width="23.00" height="2.83"/><rect x="10.79" y="85.86" width="23.00" height="2.97"/><rect x="66.21" y="85.86" width="23.00" height="2.97"/><rect x="7.70" y="92.74" width="23.00" height="3.11"/><rect x="69.30" y="92.74" width="23.00" height="3.11"/><rect x="4.61" y="99.62" width="23.00" height="3.26"/><rect x="72.39" y="99.62" width="23.00" height="3.26"/><rect x="1.52" y="106.50" width="23.00" height="3.40"/><rect x="75.48" y="106.50" width="23.00" height="3.40"/></g></symbol></defs></svg>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="ANIMA home"><svg class="bm"><use href="#mk"/></svg><span>ANIMA</span></a>
+  <span></span>
+  <div class="nav-r"><a class="nbtn ghost" href="/">Back to her</a><button class="nbtn cream" type="button" data-connect data-label="Connect wallet"><span class="wlbl">Connect wallet</span></button></div>
+</header>
+<div class="menu" id="menu" hidden></div>
+<main class="ipage">
+  <div class="wrap">
+    <h1>Inscribe her soul.</h1>
+    <p class="lead">This writes the soul document below into Solana, in memo transactions signed by the wallet you connect. Each costs the network fee, 5,000 lamports. When they confirm, put the signatures into <code>assets/js/config.js</code> under <code>soulTxs</code>, deploy, and the home page will read them back from Solana and check them against its own soul.</p>
+    <div class="igrid">
+      <div class="ibox"><div class="bhead"><span>Soul document · canonical JSON</span><em id="iBytes">—</em></div><pre id="iDoc">—</pre></div>
+      <div class="isteps">
+        <div class="sf"><span>Soul fingerprint</span><code id="iHash">—</code><em>SHA-256 of the text on the left</em></div>
+        <div class="sf"><span>Memo transactions</span><code id="iParts">—</code><em>Each memo starts with <code>anima:soul:1:</code>, its part number and the part count.</em></div>
+        <div class="sf"><span>Write it</span><em id="iHint">Connect the wallet that should sign her soul. Usually the dev wallet that launches the coin.</em><div class="cta" style="justify-content:flex-start;margin-top:12px"><button class="btn cream" type="button" id="iGo">Inscribe</button></div><ul class="ilog" id="iLog"></ul></div>
+        <div class="sf" id="iOut" hidden><span>Put this in config.js</span><code class="cfgline" id="iCfg"></code><button class="lnk" type="button" id="iCopy">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="wpick" id="wpick" hidden><div class="wp-in" role="dialog" aria-modal="true" aria-label="Choose a wallet"><div class="wp-h"><b>Connect a wallet</b><button type="button" data-close aria-label="Close">×</button></div><div class="wp-list" id="wpList"></div><p>Your wallet shows every transaction before you sign it.</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/soul.js"></script>
+<script src="/assets/js/core.js"></script>
+<script src="/assets/vendor/web3.min.js" defer></script>
+<script src="/assets/js/inscribe.js" defer></script>
+</body>
+</html>

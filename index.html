@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ANIMA</title>
+<meta name="description" content="The first inscribed LLM agent that trades on Solana. Her soul is written into Solana, her mind runs in your browser, and every trade carries a receipt anyone can replay.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ANIMA">
+<meta property="og:description" content="The first inscribed LLM agent that trades on Solana.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ANIMA">
+<meta name="twitter:description" content="The first inscribed LLM agent that trades on Solana.">
+<meta name="twitter:image" content="/og.jpg">
+<link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mk" viewBox="0 0 100 112"><g fill="currentColor"><rect x="47.86" y="2.80" width="4.29" height="1.40"/><rect x="44.77" y="9.75" width="10.46" height="1.49"/><rect x="41.68" y="16.70" width="16.64" height="1.61"/><rect x="38.59" y="23.64" width="22.81" height="1.73"/><rect x="35.51" y="30.57" width="28.99" height="1.86"/><rect x="32.42" y="37.50" width="35.16" height="1.99"/><rect x="29.33" y="44.43" width="41.34" height="2.13"/><rect x="26.24" y="51.35" width="47.51" height="2.26"/><rect x="23.15" y="58.28" width="23.85" height="2.40"/><rect x="53.00" y="58.28" width="23.85" height="2.40"/><rect x="18.44" y="64.96" width="63.12" height="8.96"/><rect x="13.88" y="78.99" width="23.00" height="2.83"/><rect x="63.12" y="78.99" width="23.00" height="2.83"/><rect x="10.79" y="85.86" width="23.00" height="2.97"/><rect x="66.21" y="85.86" width="23.00" height="2.97"/><rect x="7.70" y="92.74" width="23.00" height="3.11"/><rect x="69.30" y="92.74" width="23.00" height="3.11"/><rect x="4.61" y="99.62" width="23.00" height="3.26"/><rect x="72.39" y="99.62" width="23.00" height="3.26"/><rect x="1.52" y="106.50" width="23.00" height="3.40"/><rect x="75.48" y="106.50" width="23.00" height="3.40"/></g></symbol></defs></svg>
+
+<div class="intro" id="intro" aria-hidden="true"><svg class="intro-mk" viewBox="0 0 100 112"></svg></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="ANIMA, back to top"><svg class="bm"><use href="#mk"/></svg><span>ANIMA</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#wake">Wake her</a><a href="#soul">Soul</a><a href="#trade">How she trades</a><a href="#rules">Rules</a><a href="#receipts">Receipts</a><a href="#why">Why on chain</a>
+  </nav>
+  <div class="nav-r">
+    <a class="nbtn ghost" id="navX" href="#" target="_blank" rel="noopener" hidden aria-label="ANIMA on X">𝕏</a>
+    <a class="nbtn ghost" id="navChart" href="#" target="_blank" rel="noopener" hidden>Chart</a>
+    <a class="nbtn ghost" id="navBuy" href="#" target="_blank" rel="noopener" hidden>Buy</a>
+    <button class="nbtn cream mag" type="button" data-go="#wake">Wake her</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-in">
+    <a href="#top"><b>00</b>Top</a><a href="#manifesto"><b>01</b>Two places</a><a href="#wake"><b>02</b>Wake her</a><a href="#soul"><b>03</b>Her soul</a><a href="#trade"><b>04</b>How she trades</a><a href="#rules"><b>05</b>Rules</a><a href="#receipts"><b>06</b>Receipts &amp; replay</a><a href="#why"><b>07</b>Why on chain</a><a href="#live"><b>08</b>Live Solana</a><a href="#token" class="tok-only" hidden><b>09</b>$ANIMA</a><a href="#limits"><b>10</b>What she is not</a>
+  </div>
+  <div class="menu-btns"><button class="nbtn cream" type="button" data-go="#wake">Wake her</button><button class="nbtn ghost" type="button" data-connect data-label="Connect wallet"><span class="wlbl">Connect wallet</span></button></div>
+</div>
+
+<main id="top">
+
+<!-- ============================================================ hero -->
+<section class="hero" id="hero">
+  <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+  <div class="hero-ph"><img src="/assets/img/hero.jpg" srcset="/assets/img/hero-1200.jpg 1200w, /assets/img/hero.jpg 2400w" sizes="100vw" alt="A glass block standing on a dark wooden floor in a pool of window light. The ANIMA mark is etched inside it." fetchpriority="high"></div>
+  <div class="hero-in">
+    <h1 class="hero-h"><span class="ln"><span>The first inscribed</span></span> <span class="ln"><span>LLM agent that</span></span> <span class="ln"><span>trades on Solana.</span></span></h1>
+    <div class="cta"><button class="btn cream mag" type="button" data-go="#wake">Wake her</button><button class="btn ghost mag" type="button" data-go="#soul">Read her soul</button></div>
+  </div>
+  <button class="cue" type="button" data-go="#manifesto" aria-label="Scroll down"><i></i></button>
+</section>
+
+<!-- ============================================================ 01 manifesto -->
+<section class="band manifesto" id="manifesto">
+  <div class="wrap">
+    <p class="mani" id="mani">Almost every AI agent you use today lives on someone else's server. It can be edited, rate limited or switched off, and you would never see the change. ANIMA lives in two places nobody can take from you. Her soul is written into Solana. Her mind runs inside your browser.</p>
+    <div class="trio">
+      <div class="rv"><b class="cnt" data-n="354483968">354,483,968</b><span>parameters in her mind. An open model, LFM2.5-350M by Liquid AI.</span></div>
+      <div class="rv"><b class="cnt" data-n="229312224">229,312,224</b><span>bytes in the one file she runs. Pinned by its SHA-256 fingerprint.</span></div>
+      <div class="rv"><b>0</b><span>servers think for her. Every token she writes is computed on your device.</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ her fingerprints, moving with the scroll -->
+<section class="fp" id="fp" aria-label="Her two fingerprints">
+  <span class="fp-l">her soul · SHA-256</span>
+  <div class="fp-row" data-dir="-1"><b class="fp-h" id="fpSoul">—</b></div>
+  <div class="fp-row o" data-dir="1"><b class="fp-h" id="fpMind">—</b></div>
+  <span class="fp-l r">her mind · SHA-256</span>
+</section>
+
+<!-- ============================================================ 02 wake -->
+<section class="band wake" id="wake">
+  <div class="wrap">
+    <div class="sh"><span class="no">02</span><h2 class="ins">Wake her up.</h2></div>
+    <p class="lead rv">Press wake and your browser downloads her mind straight from Hugging Face: one 218.7 MB file. Every byte is hashed on the way in and checked against the fingerprint in her soul. If a single byte is off, she refuses to load. Then llama.cpp, compiled to WebAssembly, runs her on your own processor. Nothing you show her leaves this tab.</p>
+
+    <div class="mind rv" id="mindBox" data-state="asleep">
+      <div class="mcard">
+        <div class="mtop"><svg class="mmk"><use href="#mk"/></svg><div><b id="mName">LFM2.5-350M</b><small id="mMaker">Liquid AI · open weights</small></div><span class="mstate" id="mState"><i></i><em>Asleep</em></span></div>
+        <dl class="mspec" id="mSpec"></dl>
+        <div class="mprog" id="mProg" hidden><div class="mbar"><i id="mBar"></i></div><div class="mline"><span id="mPhase">—</span><span id="mNums">—</span></div></div>
+        <div class="mhash" id="mHash" hidden><span>Fingerprint</span><code id="mHashGot">—</code><em id="mHashOk"></em></div>
+        <div class="mact"><button class="btn cream mag" id="wakeBtn" type="button">Wake her · 218.7 MB</button><button class="btn ghost" id="forgetBtn" type="button" hidden>Forget the cached file</button></div>
+        <p class="mnote" id="mNote">First wake downloads the file once. After that it loads from your browser's own cache and is checked again every time.</p>
+      </div>
+
+      <div class="console" id="console">
+        <div class="ctabs" role="tablist"><button type="button" class="on" data-t="decide" role="tab" aria-selected="true">Decide</button><button type="button" data-t="ask" role="tab" aria-selected="false">Ask her</button><span class="cw"><button class="nbtn ghost sm" type="button" data-connect data-label="Connect wallet"><span class="wlbl">Connect wallet</span></button></span></div>
+
+        <div class="pane" data-p="decide">
+          <div class="pick">
+            <div class="pk-tabs"><button type="button" class="on" data-k="toptrending">Trending</button><button type="button" data-k="toporganicscore">Organic</button><button type="button" data-k="recent">Newest</button><form class="pk-s" id="pkForm" autocomplete="off"><input id="pkQ" placeholder="Symbol or mint address" aria-label="Find a coin by symbol or mint"><button type="submit" aria-label="Search">→</button></form></div>
+            <div class="pk-list" id="pkList"><div class="empty">Loading coins from Jupiter…</div></div>
+          </div>
+          <div class="brief" id="brief">
+            <div class="bhead"><span>The brief she reads</span><em id="bSrc">pick a coin</em></div>
+            <pre class="btext" id="bText">—</pre>
+            <div class="bact"><button class="btn cream mag" id="decideBtn" type="button" disabled>Let her decide</button><button class="btn ghost" id="watchBtn" type="button" disabled aria-pressed="false">Watch it</button><span class="bhint" id="bHint">Wake her first, then pick a coin.</span></div>
+          </div>
+          <div class="verdict" id="verdict" hidden>
+            <div class="vraw"><span>What she wrote</span><pre id="vRaw"></pre></div>
+            <div class="vcard"><div class="vtop"><b class="vact" id="vAct">—</b><div class="vmeta"><span>size <b id="vSize">—</b></span><span>confidence <b id="vConf">—</b></span><span>thought for <b id="vMs">—</b></span></div></div><p class="vwhy" id="vWhy"></p></div>
+            <div class="vrules"><div class="vrh"><span>The rules, checked in code</span><em id="vFinal">—</em></div><ul id="vRules"></ul></div>
+            <div class="vtrade" id="vTrade" hidden>
+              <div class="vq" id="vQuote">—</div>
+              <div class="bact"><button class="btn cream mag" id="tradeBtn" type="button">Sign the trade</button><span class="bhint" id="tHint">Your wallet will show you the transaction first.</span></div>
+            </div>
+            <div class="vreceipt" id="vReceipt"><span>Receipt</span><code id="vHash">—</code><button class="lnk" type="button" id="vSave">Keep this receipt</button><button class="lnk" type="button" id="vShare">Post her call on 𝕏</button></div>
+          </div>
+          <div class="journal" id="journal"><div class="bhead"><span>Her journal</span><em id="jNote">every decision she makes in this browser</em></div><ul id="jList"><li class="empty">Nothing yet.</li></ul></div>
+        </div>
+
+        <div class="pane" data-p="ask" hidden>
+          <div class="chat" id="chat"><div class="msg sys">Wake her first, then ask anything. She is small, 354 million parameters, so short questions work best. Every word she answers is computed on this device.</div></div>
+          <form class="ask" id="askForm" autocomplete="off"><input id="askQ" placeholder="Ask her anything" aria-label="Ask ANIMA"><button class="btn cream" type="submit">Ask</button></form>
+        </div>
+      </div>
+    </div>
+    <div class="howmind">
+      <article class="hm rv"><span class="hn">229,312,224 bytes</span><h3>What is in the file</h3><p>One GGUF file, the format of the llama.cpp project. It holds all 354 million weights, the tokenizer that cuts text into pieces of words, and the chat template that tells the model who is speaking.</p></article>
+      <article class="hm rv"><span class="hn">≈ 5.2 bits per weight</span><h3>Why it is small</h3><p>The full-precision file is 711 MB at 16 bits per weight. Q4_K_M stores most weights in about 4 bits and keeps the sensitive ones a little finer, so 354 million weights fit in 218.7 MB.</p></article>
+      <article class="hm rv"><span class="hn">WebAssembly · SIMD</span><h3>Why it runs here</h3><p>llama.cpp, compiled to WebAssembly, runs on your processor inside a background worker, so the page never freezes. No GPU needed. Liquid's LFM2 design mixes short convolution blocks with attention blocks, built for laptops and phones.</p></article>
+      <article class="hm rv"><span class="hn">temperature 0</span><h3>Why her answer repeats</h3><p>At every step she takes the single most likely next token. No dice are rolled, and the seed is fixed anyway. She runs on the CPU only, so the same file, soul and brief give the same answer on the same runtime.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 soul -->
+<section class="band soul" id="soul">
+  <div class="wrap">
+    <div class="sh"><span class="no">03</span><h2 class="ins">Her soul is a text you can read.</h2></div>
+    <p class="lead rv">Everything that makes her who she is sits in one document: her instructions, the exact model file, how she samples, the shape of her answers and the rules the code holds her to. The document has one fingerprint. Written into Solana memo transactions, anyone can read it back and check that this site runs the same soul.</p>
+    <div class="soulgrid">
+      <div class="stone rv"><div class="carve" id="carve" aria-label="Her instructions"></div></div>
+      <div class="sfacts">
+        <div class="sf rv"><span>Soul fingerprint</span><code id="soulHash">—</code><em>SHA-256 of the soul document, keys sorted, no spaces</em></div>
+        <div class="sf rv"><span>Model fingerprint</span><code id="modelHash">—</code><em>SHA-256 of LFM2.5-350M-Q4_K_M.gguf at revision 657e078</em></div>
+        <div class="sf rv"><span>Size of the soul</span><code id="soulBytes">—</code><em id="soulTxNeed">—</em></div>
+        <div class="sf rv" id="inscBox"><span>On Solana</span><code id="inscState">checking…</code><em id="inscWhere">—</em></div>
+        <div class="sf rv"><span>Check it yourself</span><ol class="howto"><li>Open each transaction listed above on Solscan.</li><li>Join the memo texts that start with <code>anima:soul:1:</code> in order.</li><li>Run SHA-256 on the result. It must equal the soul fingerprint.</li></ol><button class="lnk" type="button" id="soulDl">Download the soul document</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 how she trades -->
+<section class="band trade" id="trade">
+  <div class="wrap">
+    <div class="sh"><span class="no">04</span><h2 class="ins">How she trades, step by step.</h2></div>
+    <p class="lead rv">Seven steps from a coin to a signed trade. Five of them are plain code anyone can read in this page's source. One is her. One is you.</p>
+  </div>
+  <div class="steps" id="steps">
+    <div class="steps-rail"><div class="rail"><i id="railFill"></i><b id="railDot"><svg><use href="#mk"/></svg></b></div></div>
+    <ol class="steps-list">
+      <li class="st" data-i="0"><span class="sn">1</span><h3>Read</h3><p>She reads one coin at a time from Jupiter's token API, the second you ask: price, market cap, liquidity, holders, the 5 minute, 1 hour and 24 hour moves, the buy share of volume, the organic score, top 10 concentration, mint and freeze authority, and pool age.</p><code>GET lite-api.jup.ag/tokens/v2/search</code></li>
+      <li class="st" data-i="1"><span class="sn">2</span><h3>Check the chain</h3><p>Then the mint account itself, straight from Solana: which token program it uses, and whether it carries Token-2022 extensions that can trap a holder. A permanent delegate, a transfer fee, a transfer hook, accounts frozen by default, a pause switch.</p><code>getAccountInfo(mint, jsonParsed)</code></li>
+      <li class="st" data-i="2"><span class="sn">3</span><h3>Think</h3><p>The brief goes to her model with her soul as the system prompt. Temperature 0, a fixed seed, and a JSON schema that only lets her answer one way: BUY or SKIP, a size, a confidence and one reason. Same brief in, same answer out.</p><code>temperature 0 · seed 1729 · json_schema</code></li>
+      <li class="st" data-i="3"><span class="sn">4</span><h3>Rules</h3><p>Code gets the last word, not the model. Twelve hard limits, from liquidity to cooldown. If any one fails, the answer is SKIP, whatever she wrote. If she asks for more size than allowed, she gets the cap.</p><code>12 checks · any fail = SKIP</code></li>
+      <li class="st" data-i="4"><span class="sn">5</span><h3>Quote</h3><p>A Jupiter route for exactly the size she chose, SOL in, the coin out. Slippage is capped at 1% and the price impact is checked against the limit before you ever see a button.</p><code>GET lite-api.jup.ag/swap/v1/quote</code></li>
+      <li class="st" data-i="5"><span class="sn">6</span><h3>You sign</h3><p>Your wallet shows you the transaction. Nothing moves unless you sign it. She has no keys, no allowance and no way to send anything by herself.</p><code>Phantom · Solflare · Backpack</code></li>
+      <li class="st" data-i="6"><span class="sn">7</span><h3>Seal</h3><p>The swap carries a memo: <code>anima:1:</code> and the SHA-256 of the full receipt. The receipt stays with you. The hash lives on Solana for good, in the same transaction as the trade it explains.</p><code>Memo program · MemoSq4g…fcHr</code></li>
+    </ol>
+    <div class="steps-scr" aria-hidden="true"><div class="scr" id="scr"><div class="scr-h"><i></i><i></i><i></i><span id="scrT">read</span></div><div class="scr-b" id="scrB"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 rules -->
+<section class="band rules" id="rules">
+  <div class="wrap">
+    <div class="sh"><span class="no">05</span><h2 class="ins">Twelve rules she can't talk her way around.</h2></div>
+    <p class="lead rv">These limits are part of her soul, so they are inscribed with it. They run as code after she answers. You can make them stricter in this browser. You can't make them looser than her soul allows.</p>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 receipts -->
+<section class="band receipts" id="receipts">
+  <div class="wrap">
+    <div class="sh"><span class="no">06</span><h2 class="ins">Every decision leaves a receipt.</h2></div>
+    <p class="lead rv">A receipt is everything needed to replay one decision: the brief she read, word for word, the soul and model fingerprints, the sampling settings, what she wrote, how each rule came out and the trade that followed. Its SHA-256 goes into the trade's memo, so a receipt can't be edited later without the hash giving it away.</p>
+    <div class="rcols">
+      <div class="anat rv"><div class="anh"><span>Anatomy of a receipt</span><em id="anSrc">her last decision appears here</em></div><pre class="json" id="anJson"></pre></div>
+      <div class="replay rv">
+        <h3>Replay a decision</h3>
+        <p>Paste a receipt, a receipt link or the signature of a trade she sealed.</p>
+        <form id="rpForm" autocomplete="off"><textarea id="rpIn" rows="4" placeholder="Receipt JSON, a link with #r=…, or a transaction signature" aria-label="Receipt or signature"></textarea><button class="btn cream mag" type="submit">Replay</button></form>
+        <ol class="rsteps" id="rpSteps"><li data-k="hash"><b>1</b><span>Re-hash the receipt</span><em>—</em></li><li data-k="chain"><b>2</b><span>Find <code>anima:1:&lt;hash&gt;</code> in the trade's memo</span><em>—</em></li><li data-k="soul"><b>3</b><span>Same soul as this site</span><em>—</em></li><li data-k="run"><b>4</b><span>Run the same brief through her again</span><em>—</em></li><li data-k="cmp"><b>5</b><span>Compare, character by character</span><em>—</em></li></ol>
+        <div class="mine" id="mine"><div class="minh"><span>Receipts kept in this browser</span><em id="mineN">0</em></div><ul id="mineList"><li class="empty">None yet. Let her decide on a coin and keep the receipt.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 why -->
+<section class="band why" id="why">
+  <div class="wrap">
+    <div class="sh"><span class="no">07</span><h2 class="ins">Why her soul lives on a chain.</h2></div>
+    <div class="wgrid">
+      <article class="wcard rv"><h3>Agents on servers change without telling you.</h3><p>A hosted agent is whatever its operator runs today. The prompt, the model and the limits can all change between two of your messages, and nothing on your side would show it. ANIMA's soul has one fingerprint, written on a public ledger. If anything about her changes, the fingerprint changes with it.</p></article>
+      <article class="wcard rv"><h3>Open weights are being regulated.</h3><p class="redact">On <mark>December 9, 2026</mark>, Reps. Josh Gottheimer and John Moolenaar introduced the <mark>TRACE Act</mark> in the US House. As reported, it would make platforms such as Hugging Face and GitHub <mark>collect the identity of people who download</mark> covered AI models, with fines of up to <mark>$50,000 per violation</mark> for platforms and up to <mark>$10,000</mark> for users who knowingly give false information. It has only been introduced. <mark>It is not law.</mark></p><p class="src">Sources: <a href="https://idtechwire.com/trace-act-would-require-ai-model-platforms-to-collect-ids-from-uploaders-and-register-downloaders/" target="_blank" rel="noopener">ID Tech</a> · <a href="https://www.theneuron.ai/news/trace-act-safe-ai-act-open-weight-models/" target="_blank" rel="noopener">The Neuron</a> · <a href="https://thenewstack.io/trace-act-chinese-open-weight/" target="_blank" rel="noopener">The New Stack</a></p></article>
+      <article class="wcard rv"><h3>A fingerprint can't be quietly swapped.</h3><p>Her model file is 229,312,224 bytes with one SHA-256. The site hashes every byte it downloads and compares. A mirror, a cache or a man in the middle can hand you a different file, but not one with the same fingerprint.</p></article>
+    </div>
+
+    <div class="onoff rv">
+      <div class="oo"><h4>On Solana</h4><ul><li>Her soul: instructions, sampling, answer schema, rules</li><li>Her model's SHA-256 and exact size</li><li>The hash of every receipt, inside the trade it explains</li></ul></div>
+      <div class="oo"><h4>Not on Solana</h4><ul><li>The 218.7 MB weights. They load from Hugging Face and must match the fingerprint</li><li>The full text of your receipts. You keep them, export them or share them as links</li><li>Market data. It comes from Jupiter at the moment she reads it, and is copied into the receipt</li></ul></div>
+    </div>
+
+    <div class="calc rv" id="calc">
+      <div class="ch"><h3>What it costs to write data into Solana</h3><p>Two ways to put bytes on chain. Account storage must hold a rent-exempt balance of 6,960 lamports per byte, plus 128 bytes of overhead. Memo data lives inside transactions and only pays the fee: 5,000 lamports per signature, with room for about 800 bytes of memo per transaction.</p></div>
+      <div class="cin"><button type="button" class="on" data-b="soul">Her soul</button><button type="button" data-b="receipt">One receipt hash</button><button type="button" data-b="weights">Her full weights</button><label><span>bytes</span><input id="cBytes" inputmode="numeric" value="0" aria-label="Bytes to store"></label></div>
+      <div class="cout"><div><span>As account storage</span><b id="cRent">—</b><em id="cRentUsd">—</em></div><div><span>As memo transactions</span><b id="cMemo">—</b><em id="cMemoUsd">—</em></div><div><span>Transactions needed</span><b id="cTx">—</b><em>at 800 bytes each</em></div><div><span>SOL price</span><b id="cSol">—</b><em>live from Jupiter</em></div></div>
+      <p class="cfoot">Memo data stays readable for as long as RPC nodes serve Solana's history. Priority fees, when the network is busy, come on top.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 live -->
+<section class="band live" id="live">
+  <div class="wrap">
+    <div class="sh"><span class="no">08</span><h2 class="ins">What she can see right now.</h2></div>
+    <div class="lgrid">
+      <div class="lc rv"><span>Slot</span><b id="lSlot">—</b><em>Solana, live</em></div>
+      <div class="lc rv"><span>Transactions / s</span><b id="lTps">—</b><em id="lTpsNv">last 60 s sample</em><svg class="spk" id="lSpk" viewBox="0 0 200 36" preserveAspectRatio="none"><polyline points=""/></svg></div>
+      <div class="lc rv"><span>Epoch</span><b id="lEpoch">—</b><em id="lEpochP">—</em></div>
+      <div class="lc rv"><span>SOL</span><b id="lSol">—</b><em>Jupiter price</em></div>
+    </div>
+  </div>
+  <div class="marq" id="marq" aria-label="Trending coins on Jupiter, click one to show it to her"><div class="mq-in" id="mqIn"><span class="empty">Loading trending coins…</span></div></div>
+</section>
+
+<!-- ============================================================ 09 token -->
+<section class="band token" id="token" hidden>
+  <div class="wrap">
+    <div class="sh"><span class="no">09</span><h2 class="ins">$ANIMA</h2></div>
+    <div class="tca rv"><code id="tCa">—</code><button class="btn ghost" type="button" id="tCopy">Copy</button><a class="btn cream" id="tBuy" href="#" target="_blank" rel="noopener">Buy</a><a class="btn ghost" id="tChart" href="#" target="_blank" rel="noopener">Chart</a><button class="btn ghost" type="button" id="tShow">Show it to her</button></div>
+    <div class="lgrid">
+      <div class="lc rv"><span>Price</span><b id="tPrice">—</b><em id="tCh">—</em></div>
+      <div class="lc rv"><span>Market cap</span><b id="tMcap">—</b><em>DEX Screener</em></div>
+      <div class="lc rv"><span>Liquidity</span><b id="tLiq">—</b><em id="tDex">—</em></div>
+      <div class="lc rv"><span>24h volume</span><b id="tVol">—</b><em id="tTx">—</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 limits -->
+<section class="band limits" id="limits">
+  <div class="wrap">
+    <div class="sh"><span class="no">10</span><h2 class="ins">What she is not.</h2></div>
+    <div class="lims">
+      <div class="lm rv"><h4>She is small.</h4><p>354 million parameters. Frontier models have hundreds of billions. She follows a brief and a rulebook well. She does not see the future.</p></div>
+      <div class="lm rv"><h4>She can be wrong.</h4><p>A SKIP can miss a run and a BUY can lose. The rules cap what one decision and one day can cost.</p></div>
+      <div class="lm rv"><h4>She never holds your keys.</h4><p>Every trade is a transaction you read and sign in your own wallet. She has no allowance and no access.</p></div>
+      <div class="lm rv"><h4>Her weights are not on Solana.</h4><p>Her soul and her model's fingerprint are. The 218.7 MB file loads from Hugging Face and must match the fingerprint to the byte.</p></div>
+      <div class="lm rv"><h4>Replay needs the same runtime.</h4><p>Same file, soul, brief and greedy decoding give the same answer on the same build of wllama. Another build or another math path can differ. Every receipt records the runtime.</p></div>
+      <div class="lm rv"><h4>She needs memory.</h4><p>The first wake downloads 218.7 MB. Running her takes roughly 400 MB of memory. Phones with little memory may not hold her.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <svg class="end-mk" viewBox="0 0 100 112" aria-hidden="true"></svg>
+  <p class="end-t">Her soul on Solana. Her mind in your browser.</p>
+  <div class="cta"><button class="btn cream mag" type="button" data-go="#wake">Wake her</button><button class="btn ghost mag" type="button" data-go="#receipts">Replay a decision</button></div>
+</section>
+
+</main>
+
+<div class="wpick" id="wpick" hidden><div class="wp-in" role="dialog" aria-modal="true" aria-label="Choose a wallet"><div class="wp-h"><b>Connect a wallet</b><button type="button" data-close aria-label="Close">×</button></div><div class="wp-list" id="wpList"></div><p>She never asks for keys. Your wallet shows every transaction before you sign it.</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/soul.js"></script>
+<script src="/assets/js/core.js"></script>
+<script src="/assets/vendor/web3.min.js" defer></script>
+<script src="/assets/js/fx.js" defer></script>
+<script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
