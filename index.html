@@ -12,18 +12,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="ANIMA">
 <meta property="og:description" content="The first inscribed LLM agent that trades on Solana.">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:image" content="https://anima-livid-psi.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ANIMA">
 <meta name="twitter:description" content="The first inscribed LLM agent that trades on Solana.">
-<meta name="twitter:image" content="/og.jpg">
+<meta name="twitter:image" content="https://anima-livid-psi.vercel.app/og.jpg">
 <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mk" viewBox="0 0 100 112"><g fill="currentColor"><rect x="47.86" y="2.80" width="4.29" height="1.40"/><rect x="44.77" y="9.75" width="10.46" height="1.49"/><rect x="41.68" y="16.70" width="16.64" height="1.61"/><rect x="38.59" y="23.64" width="22.81" height="1.73"/><rect x="35.51" y="30.57" width="28.99" height="1.86"/><rect x="32.42" y="37.50" width="35.16" height="1.99"/><rect x="29.33" y="44.43" width="41.34" height="2.13"/><rect x="26.24" y="51.35" width="47.51" height="2.26"/><rect x="23.15" y="58.28" width="23.85" height="2.40"/><rect x="53.00" y="58.28" width="23.85" height="2.40"/><rect x="18.44" y="64.96" width="63.12" height="8.96"/><rect x="13.88" y="78.99" width="23.00" height="2.83"/><rect x="63.12" y="78.99" width="23.00" height="2.83"/><rect x="10.79" y="85.86" width="23.00" height="2.97"/><rect x="66.21" y="85.86" width="23.00" height="2.97"/><rect x="7.70" y="92.74" width="23.00" height="3.11"/><rect x="69.30" y="92.74" width="23.00" height="3.11"/><rect x="4.61" y="99.62" width="23.00" height="3.26"/><rect x="72.39" y="99.62" width="23.00" height="3.26"/><rect x="1.52" y="106.50" width="23.00" height="3.40"/><rect x="75.48" y="106.50" width="23.00" height="3.40"/></g></symbol></defs></svg>
 
-<div class="intro" id="intro" aria-hidden="true"><svg class="intro-mk" viewBox="0 0 100 112"></svg></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div class="grain" aria-hidden="true"></div>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -31,7 +30,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="ANIMA, back to top"><svg class="bm"><use href="#mk"/></svg><span>ANIMA</span></a>
   <nav class="links" aria-label="Sections">
-    <a href="#wake">Wake her</a><a href="#soul">Soul</a><a href="#trade">How she trades</a><a href="#rules">Rules</a><a href="#receipts">Receipts</a><a href="#why">Why on chain</a>
+    <a href="#wake">Wake her</a><a href="#soul">Soul</a><a href="#trade">How she trades</a><a href="#rules">Rules</a><a href="#receipts">Receipts</a><a href="#ledger">Ledger</a><a href="#why">Why on chain</a>
   </nav>
   <div class="nav-r">
     <a class="nbtn ghost" id="navX" href="#" target="_blank" rel="noopener" hidden aria-label="ANIMA on X">𝕏</a>
@@ -44,7 +43,7 @@
 
 <div class="menu" id="menu" hidden>
   <div class="menu-in">
-    <a href="#top"><b>00</b>Top</a><a href="#manifesto"><b>01</b>Two places</a><a href="#wake"><b>02</b>Wake her</a><a href="#soul"><b>03</b>Her soul</a><a href="#trade"><b>04</b>How she trades</a><a href="#rules"><b>05</b>Rules</a><a href="#receipts"><b>06</b>Receipts &amp; replay</a><a href="#why"><b>07</b>Why on chain</a><a href="#live"><b>08</b>Live Solana</a><a href="#token" class="tok-only" hidden><b>09</b>$ANIMA</a><a href="#limits"><b>10</b>What she is not</a>
+    <a href="#top"><b>00</b>Top</a><a href="#manifesto"><b>01</b>Two places</a><a href="#wake"><b>02</b>Wake her</a><a href="#soul"><b>03</b>Her soul</a><a href="#trade"><b>04</b>How she trades</a><a href="#rules"><b>05</b>Rules</a><a href="#receipts"><b>06</b>Receipts &amp; replay</a><a href="#ledger"><b>07</b>Her ledger</a><a href="#why"><b>08</b>Why on chain</a><a href="#live"><b>09</b>Live Solana</a><a href="#token" class="tok-only" hidden><b>10</b>$ANIMA</a><a href="#limits"><b>11</b>What she is not</a>
   </div>
   <div class="menu-btns"><button class="nbtn cream" type="button" data-go="#wake">Wake her</button><button class="nbtn ghost" type="button" data-connect data-label="Connect wallet"><span class="wlbl">Connect wallet</span></button></div>
 </div>
@@ -54,6 +53,7 @@
 <!-- ============================================================ hero -->
 <section class="hero" id="hero">
   <canvas class="motes" id="motes" aria-hidden="true"></canvas>
+  <div class="glint" aria-hidden="true"></div>
   <div class="hero-ph"><img src="/assets/img/hero.jpg" srcset="/assets/img/hero-1200.jpg 1200w, /assets/img/hero.jpg 2400w" sizes="100vw" alt="A glass block standing on a dark wooden floor in a pool of window light. The ANIMA mark is etched inside it." fetchpriority="high"></div>
   <div class="hero-in">
     <h1 class="hero-h"><span class="ln"><span>The first inscribed</span></span> <span class="ln"><span>LLM agent that</span></span> <span class="ln"><span>trades on Solana.</span></span></h1>
@@ -95,12 +95,13 @@
         <dl class="mspec" id="mSpec"></dl>
         <div class="mprog" id="mProg" hidden><div class="mbar"><i id="mBar"></i></div><div class="mline"><span id="mPhase">—</span><span id="mNums">—</span></div></div>
         <div class="mhash" id="mHash" hidden><span>Fingerprint</span><code id="mHashGot">—</code><em id="mHashOk"></em></div>
-        <div class="mact"><button class="btn cream mag" id="wakeBtn" type="button">Wake her · 218.7 MB</button><button class="btn ghost" id="forgetBtn" type="button" hidden>Forget the cached file</button></div>
+        <div class="mact"><button class="btn cream mag" id="wakeBtn" type="button">Wake her · 218.7 MB</button><button class="btn ghost" id="speedBtn" type="button" hidden>Measure her speed</button><button class="btn ghost" id="forgetBtn" type="button" hidden>Forget the cached file</button></div>
+        <div class="speed" id="speed" hidden><div><span>Reads</span><b id="spRead">—</b><em>tokens / s</em></div><div><span>Writes</span><b id="spWrite">—</b><em>tokens / s</em></div><div><span>Threads</span><b id="spThr">—</b><em id="spThrN">WebAssembly</em></div><p id="spNote">—</p></div>
         <p class="mnote" id="mNote">First wake downloads the file once. After that it loads from your browser's own cache and is checked again every time.</p>
       </div>
 
       <div class="console" id="console">
-        <div class="ctabs" role="tablist"><button type="button" class="on" data-t="decide" role="tab" aria-selected="true">Decide</button><button type="button" data-t="ask" role="tab" aria-selected="false">Ask her</button><span class="cw"><button class="nbtn ghost sm" type="button" data-connect data-label="Connect wallet"><span class="wlbl">Connect wallet</span></button></span></div>
+        <div class="ctabs" role="tablist"><button type="button" class="on" data-t="decide" role="tab" aria-selected="true">Decide</button><button type="button" data-t="ask" role="tab" aria-selected="false">Ask her</button><button type="button" data-t="pos" role="tab" aria-selected="false">Positions</button><span class="cw"><button class="nbtn ghost sm" type="button" data-connect data-label="Connect wallet"><span class="wlbl">Connect wallet</span></button></span></div>
 
         <div class="pane" data-p="decide">
           <div class="pick">
@@ -123,6 +124,11 @@
             <div class="vreceipt" id="vReceipt"><span>Receipt</span><code id="vHash">—</code><button class="lnk" type="button" id="vSave">Keep this receipt</button><button class="lnk" type="button" id="vShare">Post her call on 𝕏</button></div>
           </div>
           <div class="journal" id="journal"><div class="bhead"><span>Her journal</span><em id="jNote">every decision she makes in this browser</em></div><ul id="jList"><li class="empty">Nothing yet.</li></ul></div>
+        </div>
+
+        <div class="pane" data-p="pos" hidden>
+          <div class="posh"><p>Coins she bought for this wallet, read from your wallet on Solana and priced live by Jupiter. Selling is your call; she seals the exit the same way, with a receipt hash in the memo.</p><button class="btn ghost" type="button" id="posRefresh">Refresh</button></div>
+          <div class="poslist" id="posList"><div class="empty">Connect a wallet to see her positions.</div></div>
         </div>
 
         <div class="pane" data-p="ask" hidden>
@@ -206,10 +212,21 @@
   </div>
 </section>
 
-<!-- ============================================================ 07 why -->
+
+<!-- ============================================================ 07 ledger -->
+<section class="band ledger" id="ledger">
+  <div class="wrap">
+    <div class="sh"><span class="no">07</span><h2 class="ins">Every trade she ever sealed.</h2></div>
+    <p class="lead rv">Each sealed trade also touches one public address that belongs to nobody, <code id="tagAddr">—</code>. Solana indexes every transaction by the addresses it touches, so this list is read straight from the chain: every trade she has sealed, from every browser, with its receipt hash in the memo. Anyone can write to that address too, so every row can be checked with Replay.</p>
+    <div class="lstats"><div class="lc rv"><span>Sealed trades</span><b id="lgN">—</b><em id="lgNote">read from Solana</em></div><div class="lc rv"><span>Latest</span><b id="lgLast">—</b><em id="lgLastSlot">—</em></div><div class="lc rv"><span>First</span><b id="lgFirst">—</b><em id="lgFirstSlot">—</em></div><div class="lc rv"><span>Failed on chain</span><b id="lgErr">—</b><em>counted, never hidden</em></div></div>
+    <div class="ltable rv"><div class="lth"><span>When</span><span>Transaction</span><span>Receipt hash in the memo</span><span></span></div><ul id="lgList"><li class="empty">Reading Solana…</li></ul></div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 why -->
 <section class="band why" id="why">
   <div class="wrap">
-    <div class="sh"><span class="no">07</span><h2 class="ins">Why her soul lives on a chain.</h2></div>
+    <div class="sh"><span class="no">08</span><h2 class="ins">Why her soul lives on a chain.</h2></div>
     <div class="wgrid">
       <article class="wcard rv"><h3>Agents on servers change without telling you.</h3><p>A hosted agent is whatever its operator runs today. The prompt, the model and the limits can all change between two of your messages, and nothing on your side would show it. ANIMA's soul has one fingerprint, written on a public ledger. If anything about her changes, the fingerprint changes with it.</p></article>
       <article class="wcard rv"><h3>Open weights are being regulated.</h3><p class="redact">On <mark>December 9, 2026</mark>, Reps. Josh Gottheimer and John Moolenaar introduced the <mark>TRACE Act</mark> in the US House. As reported, it would make platforms such as Hugging Face and GitHub <mark>collect the identity of people who download</mark> covered AI models, with fines of up to <mark>$50,000 per violation</mark> for platforms and up to <mark>$10,000</mark> for users who knowingly give false information. It has only been introduced. <mark>It is not law.</mark></p><p class="src">Sources: <a href="https://idtechwire.com/trace-act-would-require-ai-model-platforms-to-collect-ids-from-uploaders-and-register-downloaders/" target="_blank" rel="noopener">ID Tech</a> · <a href="https://www.theneuron.ai/news/trace-act-safe-ai-act-open-weight-models/" target="_blank" rel="noopener">The Neuron</a> · <a href="https://thenewstack.io/trace-act-chinese-open-weight/" target="_blank" rel="noopener">The New Stack</a></p></article>
@@ -233,7 +250,7 @@
 <!-- ============================================================ 08 live -->
 <section class="band live" id="live">
   <div class="wrap">
-    <div class="sh"><span class="no">08</span><h2 class="ins">What she can see right now.</h2></div>
+    <div class="sh"><span class="no">09</span><h2 class="ins">What she can see right now.</h2></div>
     <div class="lgrid">
       <div class="lc rv"><span>Slot</span><b id="lSlot">—</b><em>Solana, live</em></div>
       <div class="lc rv"><span>Transactions / s</span><b id="lTps">—</b><em id="lTpsNv">last 60 s sample</em><svg class="spk" id="lSpk" viewBox="0 0 200 36" preserveAspectRatio="none"><polyline points=""/></svg></div>
@@ -241,13 +258,14 @@
       <div class="lc rv"><span>SOL</span><b id="lSol">—</b><em>Jupiter price</em></div>
     </div>
   </div>
+  <div class="tape" id="tape" aria-label="Solana slots as they are confirmed"><div class="tape-in" id="tapeIn"></div><div class="tape-meta"><span id="slotMs">—</span></div></div>
   <div class="marq" id="marq" aria-label="Trending coins on Jupiter, click one to show it to her"><div class="mq-in" id="mqIn"><span class="empty">Loading trending coins…</span></div></div>
 </section>
 
 <!-- ============================================================ 09 token -->
 <section class="band token" id="token" hidden>
   <div class="wrap">
-    <div class="sh"><span class="no">09</span><h2 class="ins">$ANIMA</h2></div>
+    <div class="sh"><span class="no">10</span><h2 class="ins">$ANIMA</h2></div>
     <div class="tca rv"><code id="tCa">—</code><button class="btn ghost" type="button" id="tCopy">Copy</button><a class="btn cream" id="tBuy" href="#" target="_blank" rel="noopener">Buy</a><a class="btn ghost" id="tChart" href="#" target="_blank" rel="noopener">Chart</a><button class="btn ghost" type="button" id="tShow">Show it to her</button></div>
     <div class="lgrid">
       <div class="lc rv"><span>Price</span><b id="tPrice">—</b><em id="tCh">—</em></div>
@@ -261,7 +279,7 @@
 <!-- ============================================================ 10 limits -->
 <section class="band limits" id="limits">
   <div class="wrap">
-    <div class="sh"><span class="no">10</span><h2 class="ins">What she is not.</h2></div>
+    <div class="sh"><span class="no">11</span><h2 class="ins">What she is not.</h2></div>
     <div class="lims">
       <div class="lm rv"><h4>She is small.</h4><p>354 million parameters. Frontier models have hundreds of billions. She follows a brief and a rulebook well. She does not see the future.</p></div>
       <div class="lm rv"><h4>She can be wrong.</h4><p>A SKIP can miss a run and a BUY can lose. The rules cap what one decision and one day can cost.</p></div>
@@ -274,7 +292,7 @@
 </section>
 
 <section class="end" id="end">
-  <svg class="end-mk" viewBox="0 0 100 112" aria-hidden="true"></svg>
+  <div class="end-3d" id="end3d" aria-label="Her glass block. Drag to turn it."><svg class="end-mk" viewBox="0 0 100 112" aria-hidden="true"></svg></div>
   <p class="end-t">Her soul on Solana. Her mind in your browser.</p>
   <div class="cta"><button class="btn cream mag" type="button" data-go="#wake">Wake her</button><button class="btn ghost mag" type="button" data-go="#receipts">Replay a decision</button></div>
 </section>

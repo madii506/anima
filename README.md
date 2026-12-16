@@ -15,7 +15,13 @@ The first inscribed LLM agent that trades on Solana. Static site + one Vercel fu
 - **Rules**: 12 hard limits in code (`assets/js/soul.js`), checked after she answers. Any fail = SKIP.
   Visitors can tighten them in their browser, never loosen past the soul.
 - **Trades**: Jupiter `swap/v1/quote` + `swap-instructions`, assembled into one v0 transaction with a Memo instruction
-  `anima:1:<sha256 of the receipt>`. The visitor signs in Phantom, Solflare, Backpack (Wallet Standard). No keys anywhere.
+  `anima:1:<sha256 of the receipt>` and a 0-lamport transfer to the tag address (`tag` in `config.js`, a public key whose
+  secret was never kept). The visitor signs in Phantom, Solflare, Backpack (Wallet Standard). No keys anywhere.
+- **Her ledger**: `getSignaturesForAddress(tag)` lists every sealed trade from every browser, with the memo, straight from
+  Solana. Anyone can write to the tag, so each row has Replay.
+- **Positions**: the connected wallet's token accounts (Token + Token-2022) for the coins she bought in this browser, priced
+  by Jupiter. "Sell to SOL" is sealed the same way, as an exit receipt (`kind: "exit"`) with its hash in the memo.
+- **Speed**: after waking, one fixed prompt is timed on the visitor's device (llama.cpp timings: tokens/s read and written).
 - **Receipts & replay**: every decision makes a receipt (brief, fingerprints, sampling, output, rule results, trade).
   Replay re-hashes it, finds the hash in the trade's memo on Solana, re-runs her on the same brief, compares the text.
 - **Her soul on chain**: `/inscribe` writes the soul document (canonical JSON, 1,558 bytes) as 3 memo transactions
@@ -29,7 +35,7 @@ The first inscribed LLM agent that trades on Solana. Static site + one Vercel fu
    "inscribed · matches this site" by reading Solana itself.
 3. At launch set `ca` (and `x`) in `assets/js/config.js`. Buy, Chart and the $ANIMA section appear only then.
    Buy defaults to `https://pump.fun/coin/<ca>`; set `buy` to point elsewhere.
-4. Change `og:image` / `twitter:image` in `index.html` to the absolute URL (`https://<your-domain>/og.jpg`). X needs it absolute.
+4. `og:image` / `twitter:image` in `index.html` point to `https://anima-livid-psi.vercel.app/og.jpg`. Change them if the domain changes.
 
 Do not edit `assets/js/soul.js` after inscribing: one changed character changes the fingerprint and the site will say
 the inscription does not match.
