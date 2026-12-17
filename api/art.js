@@ -1,4 +1,4 @@
-// GET /api/art?n=&v=&s=&m=&c= : a small fixed set of brand images (horse photos for the next project), made by FLUX
+// GET /api/art?n=&v=&s=&m=&c= : a small fixed set of brand images (horse photos, then AI-agent photos for the next projects), made by FLUX
 // through Vercel's AI Gateway with this deployment's own OIDC token, then cached by Vercel's CDN for a year.
 // Fixed prompts only: nothing arbitrary can be generated here, and every allowed URL is billed at most once.
 const PROMPTS = [
@@ -10,8 +10,16 @@ const PROMPTS = [
   'Studio portrait photograph of a black Friesian stallion\'s head and upper neck in profile facing right, sharp glossy eye, flared nostril, long wavy mane flowing back as if in wind, dramatic rim light outlining the face, plain pure black background, the head centred with space around it. Black-and-white photograph, very high contrast, glossy highlights, fine film grain. No bridle, no halter, no text, no letters, no logos, no people.',
   // 3: wide, one horse filling the frame, head on the right
   'Ultra-wide cinematic close-up photograph for a 3:1 banner of one black horse galloping to the right: the head in profile on the right third, the arched neck and a long mane flying back across the frame, the background a smear of motion blur. Black-and-white photograph, deep blacks, bright glossy highlights, very high contrast, fine film grain. No text, no letters, no logos, no riders, no saddles, no bridles, no people.',
+  // 4: wide, two faceless AI robots face each other in profile, a calm gap in the middle for a wordmark
+  'Ultra-wide cinematic photograph for a 3:1 banner. Two sleek humanoid AI robots face each other in profile: one on the left third facing right, one on the right third facing left, each shown from the shoulders up, a calm dark gap in the middle third. Each robot has a smooth seamless glossy white ceramic head with no human features (no eyes, no mouth, no nose), only a thin glowing horizontal light line across a black glass visor where the eyes would be. Fine panel seams on the skull, an exposed mechanical neck of thin cables and pistons. Strong horizontal motion blur streaks behind them. Black-and-white photograph, deep blacks, bright specular highlights on the glossy ceramic, very high contrast, fine film grain. No text, no letters, no logos, no humans.',
+  // 5: wide, two porcelain androids with closed eyes face each other in profile
+  'Ultra-wide cinematic photograph for a 3:1 banner. Two humanoid AI androids face each other in profile: one on the left third facing right, one larger on the right third facing left, shoulders up, a calm dark gap in the middle third. Each android has a serene sculpted white porcelain face with the eyes closed, visible panel seams across the cheek and skull, no hair, and an exposed mechanical neck of thin cables and pistons. Strong horizontal motion blur streaks behind them. Black-and-white photograph, deep blacks, bright specular highlights on the glossy porcelain, very high contrast, fine film grain. No text, no letters, no logos, no real people.',
+  // 6: wide, a packed crowd of faceless robots striding right
+  'Ultra-wide cinematic photograph for a 3:1 banner of a tightly packed crowd of identical sleek white humanoid robots striding to the right in profile, heads and shoulders in the foreground, smooth faceless glossy ceramic heads each with a thin glowing light line across a black glass visor, everything behind smeared by heavy horizontal motion blur, low camera angle. Black-and-white photograph, deep blacks, glossy highlights, very high contrast, fine film grain. No text, no letters, no logos, no humans.',
+  // 7: wide, one faceless robot head large on the right third facing left
+  'Ultra-wide cinematic close-up photograph for a 3:1 banner of one sleek white humanoid AI robot in profile facing left: the head and neck large on the right third, a smooth faceless glossy ceramic head with a thin glowing light line across a black glass visor, fine panel seams, an exposed mechanical neck of cables and pistons, the rest of the frame a dark smear of horizontal motion blur. Black-and-white photograph, deep blacks, bright specular highlights, very high contrast, fine film grain. No text, no letters, no logos, no humans.',
 ];
-const SIZES = { wide: [2048, 688], sq: [1024, 1024] };
+const SIZES = { wide: [2048, 688], xl: [3072, 1024], sq: [1024, 1024] };
 const MODELS = { f2: 'bfl/flux-2-pro', f31: 'bfl/flux-3.1-image', ultra: 'bfl/flux-pro-1.1-ultra' };
 const KEYS = new Set(['n', 'v', 's', 'm', 'c']);
 
@@ -28,7 +36,7 @@ module.exports = async (req, res) => {
   const bfl = { outputFormat: 'jpeg', safetyTolerance: 2, seed: 4100 + v };
   // three request shapes, in case a model wants its size said differently
   if (c === 1) Object.assign(bfl, { width: w, height: h });
-  if (c === 2) Object.assign(bfl, { aspectRatio: s === 'wide' ? '21:9' : '1:1' });
+  if (c === 2) Object.assign(bfl, { aspectRatio: s === 'sq' ? '1:1' : '21:9' });
   const body = { model: MODELS[m], prompt: PROMPTS[n], n: 1, response_format: 'b64_json', providerOptions: { blackForestLabs: bfl } };
   if (c === 0) body.size = `${w}x${h}`;
   try {
